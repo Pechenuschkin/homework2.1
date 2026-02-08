@@ -16,4 +16,5 @@ public interface Searchable {
     default String getStringRepresentation() {
         return "имя объекта —" + getOfNameObject() + ":" + "тип объекта -" + getOfTypeContent();
     }
+
 }

@@ -30,7 +30,7 @@ public class Article implements Searchable {
     // Переопределяем метод searchTerm
     @Override
     public String searchTerm() {
-        return toString();
+        return articleTitle;
     }
 
     // Переопределяем метод getOfTypeContent
