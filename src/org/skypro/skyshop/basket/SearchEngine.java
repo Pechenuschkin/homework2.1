@@ -3,9 +3,7 @@ package org.skypro.skyshop.basket;
 import org.skypro.skyshop.article.Searchable;
 import org.skypro.skyshop.exception.BestResultNotFound;
 
-import java.util.Collections;
-import java.util.LinkedList;
-import java.util.List;
+import java.util.*;
 
 public class SearchEngine {
 
@@ -13,10 +11,11 @@ public class SearchEngine {
     // Объявляем поля класса.
     private List<Searchable> searchableItems;
 
-
     //  Создаём конструктор.
     public SearchEngine() {
         this.searchableItems = new LinkedList<>();
+//        this.searchableItems = new HashMap<>();
+
     }
 
     // Добавляем новый объект в список поискового движка.
@@ -26,13 +25,19 @@ public class SearchEngine {
         }
     }
 
+    // Изменили список на мапу.
     // Изменили массив на список.
-    // Поиска по массиву Searchable.
-    public List<Searchable> search(String searchTerm) {
-        List<Searchable> results = new LinkedList<>();
+    // Поиск по массиву Searchable.
+    public Map<String, Searchable> search(String name) {
+        int count = 0;
+        Map<String, Searchable> results = new TreeMap<>();
         for (Searchable item : searchableItems) {
-            if (item != null && item.searchTerm().contains(searchTerm)) {
-                results.add(item);
+            if (item != null && item.searchTerm().contains(name)) {
+                results.putIfAbsent(item.searchTerm(), item);
+                count++;
+                if (count == 0) {
+                    break;
+                }
             }
         }
         return results;

@@ -86,7 +86,7 @@ public class App {
 
         // Создаём объекты типа Article.
         Article article1 = new Article("Шариковоя ручка", "В обычной шариковой ручке достаточно чернил, чтобы провести линию в несколько километров длиной.");
-        Article article2 = new Article("Первые ножницы", "Ножницы были изобретены 3-4 тыс. лет назад");
+        Article article2 = new Article("Первый ножницы", "Ножницы были изобретены 3-4 тыс. лет назад");
         Article article3 = new Article("Первый степлер", "Самый первый степлер был ручной работы и изготовлен в XVIII веке");
 
         // Добавляем статьи в массив поискового движка.
@@ -94,8 +94,8 @@ public class App {
         searchEngine.add(article2);
         searchEngine.add(article3);
 
-        // Выводим результат.
-        System.out.println("<Выводим результат>");
+        // Поиск и вывод результата.
+        System.out.println("<Поиск и вывод результата.>");
         String search1 = "Ручка";
         System.out.println(searchEngine.search(search1));
 
