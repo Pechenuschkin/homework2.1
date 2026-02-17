@@ -79,15 +79,25 @@ public class App {
 
         // Добавляем продукты в массив поискового движка.
         SearchEngine searchEngine = new SearchEngine();
-        searchEngine.add(pencil);
-        searchEngine.add(aPen);
-        searchEngine.add(feltTipPen);
-        searchEngine.add(copybook);
+
+        // Создаём продукты для демонстрации.
+        Product a = new SimpleProduct("a", 55);
+        Product ab = new SimpleProduct("ab", 55);
+        Product abc = new SimpleProduct("abc", 55);
+        Product cba = new SimpleProduct("cba", 55);
+        Product abcd = new SimpleProduct("abcd", 55);
+
+        // Добавляем продукты в массив поискового движка.
+        searchEngine.add(a);
+        searchEngine.add(ab);
+        searchEngine.add(abc);
+        searchEngine.add(cba);
+        searchEngine.add(abcd);
 
         // Создаём объекты типа Article.
         Article article1 = new Article("Шариковоя ручка", "В обычной шариковой ручке достаточно чернил, чтобы провести линию в несколько километров длиной.");
-        Article article2 = new Article("Первый ножницы", "Ножницы были изобретены 3-4 тыс. лет назад");
         Article article3 = new Article("Первый степлер", "Самый первый степлер был ручной работы и изготовлен в XVIII веке");
+        Article article2 = new Article("Первый ножницы", "Ножницы были изобретены 3-4 тыс. лет назад");
 
         // Добавляем статьи в массив поискового движка.
         searchEngine.add(article1);
@@ -96,7 +106,7 @@ public class App {
 
         // Поиск и вывод результата.
         System.out.println("<Поиск и вывод результата.>");
-        String search1 = "Ручка";
+        String search1 = "a";
         System.out.println(searchEngine.search(search1));
 
         search1 = "Первый";

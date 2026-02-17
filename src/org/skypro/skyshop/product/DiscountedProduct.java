@@ -2,8 +2,8 @@ package org.skypro.skyshop.product;
 
 public class DiscountedProduct extends Product {
     // создаём поля базовой цены и скидки в процентах.
-    private int baseCost;
-    private int discountWholePercentages;
+    private final int baseCost;
+    private final int discountWholePercentages;
 
     // Добавили в конструктор проверку по условиям.
     // Создаём конструктор.
