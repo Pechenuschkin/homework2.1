@@ -38,8 +38,8 @@ public record Article(String articleTitle, String textArticle) implements Search
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        Article articleTitle = (Article) o;
-        return Objects.equals(articleTitle, articleTitle.articleTitle);
+        Article article = (Article) o;
+        return Objects.equals(articleTitle, article.articleTitle);
     }
 
     // Переопределение hashCode.

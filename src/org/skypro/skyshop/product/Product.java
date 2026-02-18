@@ -34,8 +34,8 @@ public abstract class Product implements Searchable {
         if (o == null || getClass() != o.getClass()) {
             return false;
         }
-        Product stationery = (Product) o;
-        return Objects.equals(stationery, stationery.stationery);
+        Product product = (Product) o;
+        return Objects.equals(stationery, product.stationery);
     }
 
     // Переопределение hashCode.
