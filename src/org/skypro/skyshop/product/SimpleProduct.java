@@ -3,7 +3,7 @@ package org.skypro.skyshop.product;
 public class SimpleProduct extends Product {
 
     // Создаём поле цены.
-    private int cost;
+    private final int cost;
 
     // Добавили в конструктор проверку по условиям.
     // Создаём конструктор.

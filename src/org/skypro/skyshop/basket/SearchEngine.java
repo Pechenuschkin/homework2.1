@@ -2,20 +2,20 @@ package org.skypro.skyshop.basket;
 
 import org.skypro.skyshop.article.Searchable;
 import org.skypro.skyshop.exception.BestResultNotFound;
+import org.skypro.skyshop.exception.MyComparator;
 
 import java.util.*;
 
 public class SearchEngine {
 
+    // Изменили список на множество.
     // Изменили массив на список.
     // Объявляем поля класса.
-    private List<Searchable> searchableItems;
+    private final Set<Searchable> searchableItems;
 
     //  Создаём конструктор.
     public SearchEngine() {
-        this.searchableItems = new LinkedList<>();
-//        this.searchableItems = new HashMap<>();
-
+        this.searchableItems = new HashSet<>();
     }
 
     // Добавляем новый объект в список поискового движка.
@@ -25,19 +25,15 @@ public class SearchEngine {
         }
     }
 
+    // Изменили список на Set.
     // Изменили список на мапу.
     // Изменили массив на список.
     // Поиск по массиву Searchable.
-    public Map<String, Searchable> search(String name) {
-        int count = 0;
-        Map<String, Searchable> results = new TreeMap<>();
+    public Set<Searchable> search(String name) {
+        Set<Searchable> results = new TreeSet<>(new MyComparator());
         for (Searchable item : searchableItems) {
             if (item != null && item.searchTerm().contains(name)) {
-                results.putIfAbsent(item.searchTerm(), item);
-                count++;
-                if (count == 0) {
-                    break;
-                }
+                results.add(item);
             }
         }
         return results;

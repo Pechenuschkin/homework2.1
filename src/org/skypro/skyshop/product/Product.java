@@ -8,7 +8,7 @@ import java.util.Objects;
 public abstract class Product implements Searchable {
 
     // Объявляем переменные.
-    private String stationery;
+    private final String stationery;
 
     // Добавили в конструктор проверку по условиям.
     // Создаём конструктор.
@@ -34,8 +34,14 @@ public abstract class Product implements Searchable {
         if (o == null || getClass() != o.getClass()) {
             return false;
         }
-        Product stationery = (Product) o;
-        return Objects.equals(stationery, stationery.stationery);
+        Product product = (Product) o;
+        return Objects.equals(stationery, product.stationery);
+    }
+
+    // Переопределение hashCode.
+    @Override
+    public int hashCode() {
+        return Objects.hash(stationery);
     }
 
     // Добавляем метод isSpecial.
@@ -58,7 +64,6 @@ public abstract class Product implements Searchable {
     public String getOfNameObject() {
         return stationery;
     }
-
 
 
 }

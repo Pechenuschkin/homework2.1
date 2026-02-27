@@ -1,30 +1,18 @@
 package org.skypro.skyshop.article;
 
-public class Article implements Searchable {
+import java.util.Objects;
 
-    // Создаём поля класса.
-    private final String articleTitle;
-    private final String textArticle;
+/**
+ * @param articleTitle Создаём поля класса.
+ */
+public record Article(String articleTitle, String textArticle) implements Searchable {
 
     // Создаём конструктор.
-    public Article(String articleTitle, String textArticle) {
-        this.articleTitle = articleTitle;
-        this.textArticle = textArticle;
-    }
-
-    // Создаём геттеры.
-    public String getArticleTitle() {
-        return articleTitle;
-    }
-
-    public String getTextArticle() {
-        return textArticle;
-    }
 
     // Переопределяем метод toString.
     @Override
     public String toString() {
-        return getArticleTitle() + ":" + "\n" + getTextArticle();
+        return articleTitle() + ":" + "\n" + textArticle();
     }
 
     // Переопределяем метод searchTerm
@@ -43,5 +31,20 @@ public class Article implements Searchable {
     @Override
     public String getOfNameObject() {
         return articleTitle;
+    }
+
+    // Переопределение equals.
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Article article = (Article) o;
+        return Objects.equals(articleTitle, article.articleTitle);
+    }
+
+    // Переопределение hashCode.
+    @Override
+    public int hashCode() {
+        return Objects.hash(articleTitle);
     }
 }
