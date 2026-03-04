@@ -3,13 +3,14 @@ package org.skypro.skyshop.basket;
 import org.skypro.skyshop.product.Product;
 
 import java.util.*;
+import java.util.stream.Stream;
 
 public class ProductBasket {
 
     // Изменили список на мапу.
     // Изменили массив на список.
     // Создаём корзину для товаров.
-    public Map<String, List<Product>> products = new HashMap<>();
+    private Map<String, List<Product>> products = new HashMap<>();
 
 
     // Добавляем продукты в корзину.
@@ -21,40 +22,36 @@ public class ProductBasket {
         }
     }
 
-    // Расчёт стоимости корзины.
+
+    // Расчёт стоимости корзины. Заменили цикл на поток.
     public void basketCostCalculation() {
-        int totalСost = 0;
-        for (List<Product> list : products.values()) {
-            for (Product p : list) {
-                if (p != null) {
-                    totalСost += p.getCost();
-                }
-            }
-        }
+        int totalСost = products.values()
+                .stream()
+                .flatMap(Collection::stream)
+                .mapToInt(Product::getCost)
+                .sum();
         System.out.println("Стоимость корзины" + " " + totalСost);
     }
 
-    // Печатаем содержимое корзины.
+
+    // Печатаем содержимое корзины. Заменили цикл на поток.
     public void printingContentsBasket() {
-        for (List<Product> list : products.values()) {
-            for (Product p : list) {
-                if (p != null) {
-                    System.out.println(p);
-                }
-            }
-        }
+        products.values()
+                .stream()
+                .flatMap(Collection::stream)
+                .filter(p -> p != null)
+                .forEach(p -> System.out.println(p));
         basketCostCalculation();
-        int count = 0;
-        for (List<Product> list : products.values()) {
-            for (Product p : list) {
-                if (p == null) {
-                    break;
-                } else if (p.isSpecial()) {
-                    count++;
-                }
-            }
-        }
-        System.out.println("Специальных товаров:" + count);
+        System.out.println("Специальных товаров:" + getSpecialCount());
+    }
+
+    // Метод для подсчёта специальных продуктов.
+    private long getSpecialCount() {
+        return products.values()
+                .stream()
+                .flatMap(Collection::stream)
+                .filter(p -> p.isSpecial())
+                .count();
     }
 
     // Проверяем наличие продукта в корзине.
@@ -66,13 +63,11 @@ public class ProductBasket {
                 return true;
             }
         }
-
         return false;
     }
 
     //  Очистка корзины.
     public void clearingArray() {
-
         products.clear();
     }
 
